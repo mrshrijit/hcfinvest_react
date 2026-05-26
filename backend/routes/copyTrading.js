@@ -605,6 +605,26 @@ router.put('/admin/suspend/:id', async (req, res) => {
   }
 })
 
+// DELETE /api/copy/admin/delete/:id - Delete master trader completely
+router.delete('/admin/delete/:id', async (req, res) => {
+  try {
+    const master = await MasterTrader.findById(req.params.id)
+    if (!master) {
+      return res.status(404).json({ success: false, message: 'Master not found' })
+    }
+
+    // Gracefully stop all follower copy relations
+    await CopyFollower.updateMany({ masterId: master._id }, { status: 'STOPPED', stoppedAt: new Date() })
+
+    // Delete Master Trader record
+    await MasterTrader.findByIdAndDelete(req.params.id)
+
+    res.json({ success: true, message: 'Master trader deleted successfully' })
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Error deleting master trader', error: error.message })
+  }
+})
+
 // GET /api/copy/admin/masters - Get all masters (admin view)
 router.get('/admin/masters', async (req, res) => {
   try {

@@ -17,9 +17,10 @@ export default function Admin_Announcement() {
   const fetchAnnouncements = async () => {
     try {
       const res = await axios.get(`${API_URL}/announcement/get/announcements`);
-      setAnnouncements(res.data || []);
+      setAnnouncements(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
-      console.log(err);
+      console.error("Failed to fetch announcements:", err);
+      setAnnouncements([]);
     }
   };
 

@@ -765,49 +765,69 @@ const AdminTradeManagement = () => {
         )}
       </div>
 
-      {/* Create Trade Modal */}
+       {/* Create Trade Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
               <h2 className="text-xl font-bold text-slate-900">Create Trade</h2>
-              <button onClick={() => setShowCreateModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowCreateModal(false)} className="text-slate-400 hover:text-slate-600 p-1 hover:bg-slate-50 rounded-lg transition-colors">
                 <X size={24} />
               </button>
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-slate-500 text-sm mb-1">User</label>
+                <label className="block text-slate-700 font-semibold text-sm mb-1.5">User</label>
                 <select
                   value={createForm.userId}
                   onChange={(e) => {
                     setCreateForm({ ...createForm, userId: e.target.value, tradingAccountId: '' })
                     if (e.target.value) fetchTradingAccounts(e.target.value)
                   }}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                 >
                   <option value="">Select User</option>
                   {users.map(u => (
-                    <option key={u._id} value={u._id}>{u.firstName} - {u.email}</option>
+                    <option key={u._id} value={u._id}>{u.firstName} {u.lastName} - {u.email}</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-slate-500 text-sm mb-1">Trading Account</label>
+                <label className="block text-slate-700 font-semibold text-sm mb-1.5">Trading Account</label>
                 <select
                   value={createForm.tradingAccountId}
                   onChange={(e) => setCreateForm({ ...createForm, tradingAccountId: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-500"
+                  onClick={() => {
+                    if (createForm.userId && tradingAccounts.length === 0) {
+                      fetchTradingAccounts(createForm.userId);
+                    }
+                  }}
+                  disabled={!createForm.userId}
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-slate-900 focus:outline-none transition-all font-medium ${
+                    !createForm.userId 
+                      ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed' 
+                      : 'bg-slate-50 border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500'
+                  }`}
                 >
-                  <option value="">Select Account</option>
-                  {tradingAccounts.map(a => (
-                    <option key={a._id} value={a._id}>{a.accountId} - ${a.balance?.toFixed(2)}</option>
-                  ))}
+                  {!createForm.userId ? (
+                    <option value="">Please select a user first</option>
+                  ) : tradingAccounts.length === 0 ? (
+                    <option value="">No trading accounts found for this user</option>
+                  ) : (
+                    <>
+                      <option value="">Select Account</option>
+                      {tradingAccounts.map(a => (
+                        <option key={a._id} value={a._id}>
+                          {a.accountId} - ${a.balance?.toFixed(2)} ({a.isDemo ? 'Demo' : 'Live'} - {a.accountTypeId?.name || 'Standard'})
+                        </option>
+                      ))}
+                    </>
+                  )}
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Symbol</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Symbol</label>
                   <select
                     value={createForm.symbol}
                     onChange={(e) => {
@@ -815,7 +835,7 @@ const AdminTradeManagement = () => {
                       setCreateForm({ ...createForm, symbol })
                       fetchMarketPrice(symbol)
                     }}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   >
                     <option value="XAUUSD">XAUUSD</option>
                     <option value="EURUSD">EURUSD</option>
@@ -825,7 +845,7 @@ const AdminTradeManagement = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Order Type</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Order Type</label>
                   <select
                     value={createForm.orderType}
                     onChange={(e) => {
@@ -835,7 +855,7 @@ const AdminTradeManagement = () => {
                         fetchMarketPrice(createForm.symbol)
                       }
                     }}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   >
                     <option value="MARKET">Market Order</option>
                     <option value="LIMIT">Limit Order</option>
@@ -844,7 +864,7 @@ const AdminTradeManagement = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Side</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Side</label>
                   <select
                     value={createForm.side}
                     onChange={(e) => {
@@ -861,49 +881,49 @@ const AdminTradeManagement = () => {
                         }
                       }
                     }}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   >
                     <option value="BUY">BUY</option>
                     <option value="SELL">SELL</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Quantity (Lots)</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Quantity (Lots)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={createForm.quantity}
                     onChange={(e) => setCreateForm({ ...createForm, quantity: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   />
                 </div>
               </div>
               
               {/* Market Price Display */}
               {loadingPrices ? (
-                <div className="bg-dark-700 rounded-lg p-3 flex items-center justify-center">
-                  <RefreshCw size={16} className="animate-spin text-gray-400 mr-2" />
-                  <span className="text-gray-400 text-sm">Fetching live price...</span>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-center">
+                  <RefreshCw size={16} className="animate-spin text-slate-400 mr-2" />
+                  <span className="text-slate-500 text-sm font-medium">Fetching live price...</span>
                 </div>
               ) : marketPrices[createForm.symbol] ? (
-                <div className="bg-dark-700 rounded-lg p-3 flex justify-between items-center">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-between items-center shadow-inner">
                   <div>
-                    <p className="text-gray-400 text-xs">Live Market Price</p>
-                    <p className="text-white font-medium">{createForm.symbol}</p>
+                    <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-0.5">Live Market Price</p>
+                    <p className="text-slate-900 font-semibold text-sm">{createForm.symbol}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-red-500">Bid: {marketPrices[createForm.symbol].bid?.toFixed(5)}</p>
-                    <p className="text-green-500">Ask: {marketPrices[createForm.symbol].ask?.toFixed(5)}</p>
+                    <p className="text-red-600 font-semibold text-sm">Bid: {marketPrices[createForm.symbol].bid?.toFixed(5)}</p>
+                    <p className="text-green-600 font-semibold text-sm">Ask: {marketPrices[createForm.symbol].ask?.toFixed(5)}</p>
                   </div>
                 </div>
               ) : (
-                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-500 text-sm">Click on symbol to fetch live price</p>
+                <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-4 flex items-center gap-2">
+                  <p className="text-yellow-700 text-xs font-semibold">⚠️ Click on symbol to fetch live price</p>
                 </div>
               )}
 
               <div>
-                <label className="block text-gray-400 text-sm mb-1">
+                <label className="block text-slate-700 font-semibold text-sm mb-1.5">
                   {createForm.orderType === 'MARKET' ? 'Execution Price (auto)' : 'Limit Price'}
                 </label>
                 <input
@@ -912,46 +932,48 @@ const AdminTradeManagement = () => {
                   value={createForm.openPrice}
                   onChange={(e) => setCreateForm({ ...createForm, openPrice: e.target.value })}
                   disabled={createForm.orderType === 'MARKET'}
-                  className={`w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white ${
-                    createForm.orderType === 'MARKET' ? 'opacity-60 cursor-not-allowed' : ''
+                  className={`w-full px-3.5 py-2.5 border rounded-xl text-slate-900 transition-all font-medium ${
+                    createForm.orderType === 'MARKET' 
+                      ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed' 
+                      : 'bg-slate-50 border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500'
                   }`}
                 />
                 {createForm.orderType === 'MARKET' && (
-                  <p className="text-gray-500 text-xs mt-1">Price auto-filled from market ({createForm.side === 'BUY' ? 'Ask' : 'Bid'})</p>
+                  <p className="text-slate-400 text-[10px] font-medium mt-1.5">Price auto-filled from market ({createForm.side === 'BUY' ? 'Ask' : 'Bid'})</p>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Stop Loss (optional)</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Stop Loss (optional)</label>
                   <input
                     type="number"
                     step="0.00001"
                     value={createForm.stopLoss}
                     onChange={(e) => setCreateForm({ ...createForm, stopLoss: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Take Profit (optional)</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Take Profit (optional)</label>
                   <input
                     type="number"
                     step="0.00001"
                     value={createForm.takeProfit}
                     onChange={(e) => setCreateForm({ ...createForm, takeProfit: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   />
                 </div>
               </div>
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={() => setShowCreateModal(false)}
-                  className="flex-1 py-2 bg-dark-700 hover:bg-dark-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCreateTrade}
-                  className="flex-1 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-blue-200"
                 >
                   Create Trade
                 </button>
@@ -963,106 +985,109 @@ const AdminTradeManagement = () => {
 
       {/* Full Edit Trade Modal */}
       {showEditModal && selectedTrade && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-dark-800 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-800 flex items-center justify-between sticky top-0 bg-dark-800">
-              <h2 className="text-xl font-bold text-white">Edit Trade</h2>
-              <button onClick={() => setShowEditModal(false)} className="text-gray-400 hover:text-white">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+              <h2 className="text-xl font-bold text-slate-900">Edit Trade</h2>
+              <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 p-1 hover:bg-slate-50 rounded-lg transition-colors">
                 <X size={24} />
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <div className="bg-dark-700 rounded-lg p-3">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 space-y-2">
                 <div className="flex justify-between items-center">
                   <div>
-                    <p className="text-gray-400 text-sm">Trade ID: {selectedTrade.tradeId}</p>
-                    <p className="text-white font-medium">{selectedTrade.symbol} {selectedTrade.side}</p>
+                    <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Trade ID: {selectedTrade.tradeId}</p>
+                    <p className="text-slate-900 font-bold text-base mt-1">{selectedTrade.symbol} {selectedTrade.side}</p>
                   </div>
-                  <span className={`px-2 py-1 rounded-full text-xs ${getStatusColor(selectedTrade.status)}`}>
+                  <span className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${getStatusColor(selectedTrade.status)}`}>
+                    {getStatusIcon(selectedTrade.status)}
                     {selectedTrade.status}
                   </span>
                 </div>
-                <p className="text-gray-400 text-sm mt-1">User: {selectedTrade.userId?.firstName || selectedTrade.userId?.email}</p>
-                <p className="text-gray-500 text-xs font-mono">User ID: {selectedTrade.userId?._id || 'N/A'}</p>
+                <div className="border-t border-slate-200 pt-2 mt-2">
+                  <p className="text-slate-600 text-sm font-semibold">User: {selectedTrade.userId?.firstName} {selectedTrade.userId?.lastName || ''} ({selectedTrade.userId?.email})</p>
+                  <p className="text-slate-400 text-xs font-mono mt-0.5">User ID: {selectedTrade.userId?._id || 'N/A'}</p>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Quantity (Lots)</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Quantity (Lots)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={editForm.quantity}
                     onChange={(e) => setEditForm({ ...editForm, quantity: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Open Price</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Open Price</label>
                   <input
                     type="number"
                     step="0.00001"
                     value={editForm.openPrice}
                     onChange={(e) => setEditForm({ ...editForm, openPrice: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Stop Loss</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Stop Loss</label>
                   <input
                     type="number"
                     step="0.00001"
                     value={editForm.stopLoss}
                     onChange={(e) => setEditForm({ ...editForm, stopLoss: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                     placeholder="Optional"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-400 text-sm mb-1">Take Profit</label>
+                  <label className="block text-slate-700 font-semibold text-sm mb-1.5">Take Profit</label>
                   <input
                     type="number"
                     step="0.00001"
                     value={editForm.takeProfit}
                     onChange={(e) => setEditForm({ ...editForm, takeProfit: e.target.value })}
-                    className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                     placeholder="Optional"
                   />
                 </div>
               </div>
 
               {/* Close Price & PnL - for closed trades or to close open trades */}
-              <div className="border-t border-gray-700 pt-4 mt-4">
-                <p className="text-gray-400 text-sm mb-3">Close Trade Settings (for closed trades or to set P&L)</p>
+              <div className="border-t border-slate-100 pt-4 mt-4 space-y-4">
+                <p className="text-slate-700 font-bold text-sm">Close Trade Settings (for closed trades or to set P&L)</p>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-gray-400 text-sm mb-1">Close Price</label>
+                    <label className="block text-slate-700 font-semibold text-sm mb-1.5">Close Price</label>
                     <input
                       type="number"
                       step="0.00001"
                       value={editForm.closePrice}
                       onChange={(e) => setEditForm({ ...editForm, closePrice: e.target.value })}
-                      className="w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                       placeholder="Enter close price"
                     />
                   </div>
                   <div>
-                    <label className="block text-gray-400 text-sm mb-1">Realized P&L</label>
+                    <label className="block text-slate-700 font-semibold text-sm mb-1.5">Realized P&L</label>
                     <input
                       type="number"
                       step="0.01"
                       value={editForm.realizedPnl}
                       onChange={(e) => setEditForm({ ...editForm, realizedPnl: e.target.value })}
-                      className={`w-full px-3 py-2 bg-dark-700 border border-gray-700 rounded-lg ${
-                        parseFloat(editForm.realizedPnl) >= 0 ? 'text-green-500' : 'text-red-500'
+                      className={`w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
+                        parseFloat(editForm.realizedPnl) >= 0 ? 'text-green-600' : 'text-red-600'
                       }`}
                     />
                   </div>
                 </div>
-                {/* Calculate Button - moved below for better UX */}
+                {/* Calculate Button */}
                 <button
                   type="button"
                   onClick={() => {
@@ -1070,36 +1095,34 @@ const AdminTradeManagement = () => {
                       toast.error('Please enter a close price first ❌')
                       return
                     }
-                    // Use actual contract size from trade (matches user's view)
                     const contractSize = selectedTrade.contractSize || getDefaultContractSize(selectedTrade.symbol)
                     const pnl = selectedTrade.side === 'BUY'
                       ? (parseFloat(editForm.closePrice) - parseFloat(editForm.openPrice)) * parseFloat(editForm.quantity) * contractSize
                       : (parseFloat(editForm.openPrice) - parseFloat(editForm.closePrice)) * parseFloat(editForm.quantity) * contractSize
-                    // Subtract commission and swap
                     const finalPnl = pnl - (selectedTrade.commission || 0) - (selectedTrade.swap || 0)
                     setEditForm(prev => ({ ...prev, realizedPnl: Math.round(finalPnl * 100) / 100 }))
                   }}
-                  className="w-full mt-3 px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm font-medium cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-md shadow-blue-200"
                 >
                   <RefreshCw size={16} />
                   Calculate P&L from Close Price
                 </button>
               </div>
 
-              <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
-                <p className="text-yellow-500 text-sm">⚠️ Changes will be saved silently without notifying the user.</p>
+              <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-4 flex items-center gap-2">
+                <p className="text-yellow-700 text-xs font-semibold">⚠️ Changes will be saved silently without notifying the user.</p>
               </div>
 
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="flex-1 py-2 bg-dark-700 hover:bg-dark-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleEditTrade}
-                  className="flex-1 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-blue-200"
                 >
                   Save Changes
                 </button>
@@ -1111,34 +1134,34 @@ const AdminTradeManagement = () => {
 
       {/* Close Trade Modal */}
       {showCloseModal && selectedTrade && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-dark-800 rounded-2xl w-full max-w-md">
-            <div className="p-6 border-b border-gray-800 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">Close Trade</h2>
-              <button onClick={() => setShowCloseModal(false)} className="text-gray-400 hover:text-white">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between text-slate-900 bg-white">
+              <h2 className="text-xl font-bold text-slate-900">Close Trade</h2>
+              <button onClick={() => { setShowCloseModal(false); setCloseFormPrice(0); }} className="text-slate-400 hover:text-slate-600 p-1 hover:bg-slate-50 rounded-lg transition-colors">
                 <X size={24} />
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <div className="bg-dark-700 rounded-lg p-4">
-                <p className="text-gray-400 text-sm mb-2">Trade Details</p>
-                <p className="text-white font-medium">{selectedTrade.tradeId}</p>
-                <p className="text-white">{selectedTrade.symbol} {selectedTrade.side} {selectedTrade.quantity} lots</p>
-                <p className="text-gray-400">Open Price: ${selectedTrade.openPrice}</p>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 space-y-1 shadow-inner">
+                <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Trade Details</p>
+                <p className="text-slate-900 font-mono text-sm font-semibold">{selectedTrade.tradeId}</p>
+                <p className="text-slate-900 font-bold text-base">{selectedTrade.symbol} {selectedTrade.side} {selectedTrade.quantity} lots</p>
+                <p className="text-slate-600 text-sm font-medium mt-1">Open Price: ${selectedTrade.openPrice}</p>
               </div>
               <div>
-                <label className="block text-gray-400 text-sm mb-2">Close Price (Current Market)</label>
+                <label className="block text-slate-700 font-semibold text-sm mb-1.5">Close Price (Current Market)</label>
                 <input
                   type="number"
                   step="0.00001"
                   value={closeFormPrice}
                   onChange={(e) => setCloseFormPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-dark-700 border border-gray-700 rounded-lg px-4 py-2 text-white"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-semibold"
                 />
               </div>
               {closeFormPrice > 0 && (
-                <div className="bg-dark-700 rounded-lg p-3">
-                  <p className="text-gray-400 text-sm">Estimated P&L:</p>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-between items-center">
+                  <p className="text-slate-500 text-sm font-semibold">Estimated P&L:</p>
                   {(() => {
                     const contractSize = selectedTrade.contractSize || getDefaultContractSize(selectedTrade.symbol)
                     const rawPnl = selectedTrade.side === 'BUY' 
@@ -1146,26 +1169,26 @@ const AdminTradeManagement = () => {
                       : (selectedTrade.openPrice - closeFormPrice) * selectedTrade.quantity * contractSize
                     const finalPnl = rawPnl - (selectedTrade.commission || 0) - (selectedTrade.swap || 0)
                     return (
-                      <p className={`text-lg font-bold ${finalPnl >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+                      <p className={`text-lg font-extrabold ${finalPnl >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                         ${finalPnl.toFixed(2)}
                       </p>
                     )
                   })()}
                 </div>
               )}
-              <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
-                <p className="text-yellow-500 text-sm">This will close the trade as "Admin Close". The user will see this in their trade history.</p>
+              <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-4">
+                <p className="text-yellow-700 text-xs font-semibold leading-relaxed">This will close the trade as "Admin Close". The user will see this in their trade history.</p>
               </div>
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={() => { setShowCloseModal(false); setCloseFormPrice(0); }}
-                  className="flex-1 py-2 bg-dark-700 hover:bg-dark-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCloseTrade}
-                  className="flex-1 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg"
+                  className="flex-1 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-red-200"
                 >
                   Close Trade
                 </button>
@@ -1179,3 +1202,4 @@ const AdminTradeManagement = () => {
 }
 
 export default AdminTradeManagement
+

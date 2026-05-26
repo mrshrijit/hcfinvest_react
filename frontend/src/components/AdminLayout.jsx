@@ -219,7 +219,7 @@
 
 // AdminLayout.js
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { 
   LayoutDashboard, 
@@ -258,6 +258,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
   const [sidebarExpanded, setSidebarExpanded] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [expandedSections, setExpandedSections] = useState({})
+  const activeItemRef = useRef(null)
 
   const menuItems = [
     { name: 'Overview Dashboard', icon: LayoutDashboard, path: '/admin/dashboard' },
@@ -330,13 +331,47 @@ const AdminLayout = ({ children, title, subtitle }) => {
     findAndExpandSection();
   }, [location.pathname]); // Re-run when navigation occurs
 
+  // Scroll active item into view upon mounting or route change
+  useEffect(() => {
+    if (activeItemRef.current) {
+      activeItemRef.current.scrollIntoView({
+        behavior: 'auto',
+        block: 'nearest',
+        inline: 'nearest'
+      });
+    }
+  }, [location.pathname]);
+
   const handleLogout = () => {
     localStorage.removeItem('adminToken')
     localStorage.removeItem('adminUser')
     navigate('/admin')
   }
 
-  const isActive = (path) => location.pathname === path
+  const isActive = (itemPath) => {
+    const currentPath = location.pathname;
+    if (currentPath === itemPath) return true;
+    
+    // Handle sub-routes for user management
+    if (itemPath === '/admin/users' && currentPath.startsWith('/admin/users/')) {
+      return true;
+    }
+    
+    // Handle sub-routes for competitions
+    if (itemPath === '/admin/competition' && (
+      currentPath.startsWith('/admin/competition-details/') || 
+      currentPath === '/admin/create-competition'
+    )) {
+      return true;
+    }
+
+    // Handle general sub-routes safely (e.g. /admin/prop-firm/something matching /admin/prop-firm)
+    if (itemPath !== '/admin' && currentPath.startsWith(itemPath + '/')) {
+      return true;
+    }
+    
+    return false;
+  }
 
   const toggleSection = (section) => {
     setExpandedSections(prev => ({
@@ -433,6 +468,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
                       {item.subItems.map(sub => (
                         <button
                           key={sub.name}
+                          ref={isActive(sub.path) ? activeItemRef : null}
                           onClick={() => {
                             navigate(sub.path)
                             setMobileMenuOpen(false)
@@ -451,6 +487,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
                 </div>
               ) : (
                 <button
+                  ref={isActive(item.path) ? activeItemRef : null}
                   onClick={() => {
                     navigate(item.path)
                     setMobileMenuOpen(false)

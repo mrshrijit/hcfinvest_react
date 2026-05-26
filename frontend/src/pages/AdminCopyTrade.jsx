@@ -35,6 +35,8 @@ const AdminCopyTrade = () => {
   const [loading, setLoading] = useState(true)
   const [selectedMaster, setSelectedMaster] = useState(null)
   const [showApproveModal, setShowApproveModal] = useState(false)
+  const [viewMaster, setViewMaster] = useState(null)
+  const [showViewModal, setShowViewModal] = useState(false)
   const [approveForm, setApproveForm] = useState({
     approvedCommissionPercentage: 10,
     adminSharePercentage: 30
@@ -161,6 +163,34 @@ const AdminCopyTrade = () => {
       console.error('Error suspending master:', error)
       toast.error('Failed to suspend master ❌')
     }
+  }
+
+  const handleDeleteMaster = async (masterId) => {
+    if (!confirm('Are you sure you want to permanently delete this master trader? All active follower relations will be stopped, and their configurations deleted.')) return
+    
+    try {
+      const res = await fetch(`${API_URL}/copy/admin/delete/${masterId}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      const data = await res.json()
+      if (data.success) {
+        toast.success('Master trader deleted successfully ✅')
+        fetchMasters()
+        fetchFollowers()
+        fetchDashboard()
+      } else {
+        toast.error(data.message || 'Failed to delete master trader ❌')
+      }
+    } catch (error) {
+      console.error('Error deleting master:', error)
+      toast.error('Failed to delete master trader ❌')
+    }
+  }
+
+  const handleViewMaster = (master) => {
+    setViewMaster(master)
+    setShowViewModal(true)
   }
 
   const getStatusBadge = (status) => {
@@ -320,10 +350,11 @@ const AdminCopyTrade = () => {
                       <td className="px-6 py-4">{getStatusBadge(master.status)}</td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex justify-end gap-1.5">
+                          <button onClick={() => handleViewMaster(master)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" title="View Details"><Eye size={16} /></button>
                           {master.status === 'ACTIVE' && (
-                            <button onClick={() => handleSuspend(master._id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all" title="Suspend"><Trash2 size={16} /></button>
+                            <button onClick={() => handleSuspend(master._id)} className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all" title="Suspend Master"><X size={16} /></button>
                           )}
-                          <button className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" title="View Details"><Eye size={16} /></button>
+                          <button onClick={() => handleDeleteMaster(master._id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all" title="Delete Master"><Trash2 size={16} /></button>
                         </div>
                       </td>
                     </tr>
@@ -421,6 +452,87 @@ const AdminCopyTrade = () => {
             <div className="p-6 bg-slate-50 flex gap-3">
               <button onClick={() => setShowApproveModal(false)} className="flex-1 px-4 py-2.5 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Cancel</button>
               <button onClick={handleApprove} className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors">Confirm Approval</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Modern High-Contrast Master Details Modal */}
+      {showViewModal && viewMaster && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200 text-left">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">Master Trader Profile</h3>
+                <p className="text-sm text-slate-500 mt-0.5">Comprehensive view of institutional copy provider</p>
+              </div>
+              <button 
+                onClick={() => { setShowViewModal(false); setViewMaster(null); }}
+                className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="p-6 space-y-6">
+              {/* Header profile info */}
+              <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <div className="w-14 h-14 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-2xl shadow-md shadow-blue-100">
+                  {viewMaster.displayName?.charAt(0)}
+                </div>
+                <div>
+                  <h4 className="font-extrabold text-slate-900 text-lg">{viewMaster.displayName}</h4>
+                  <p className="text-xs text-slate-500 font-medium">{viewMaster.userId?.email}</p>
+                  <p className="text-xs text-slate-500 font-medium mt-0.5">UID: {viewMaster.userId?._id || viewMaster._id}</p>
+                </div>
+              </div>
+
+              {/* Grid Metrics */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Status</span>
+                  {getStatusBadge(viewMaster.status)}
+                </div>
+                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Commission Share</span>
+                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.approvedCommissionPercentage || viewMaster.requestedCommissionPercentage || 0}%</span>
+                </div>
+                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Platform Share</span>
+                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.adminSharePercentage || 0}%</span>
+                </div>
+                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Followers Connected</span>
+                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.stats?.activeFollowers || 0} active</span>
+                </div>
+              </div>
+
+              {/* Advanced info panel */}
+              <div className="space-y-3 pt-2">
+                <h5 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Protocol Rules</h5>
+                <div className="space-y-2.5">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-500 font-semibold">Min Copy Value:</span>
+                    <span className="font-bold text-slate-800">${viewMaster.minCopyCapital || '100.00'} USD</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-500 font-semibold">Maximum Drawdown:</span>
+                    <span className="font-bold text-red-600">30% Max Limit</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-500 font-semibold">Broadcasting Protocol:</span>
+                    <span className="font-bold text-emerald-600">Live WebSocket Sync</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 bg-slate-50 border-t border-slate-100 flex gap-3">
+              <button 
+                onClick={() => { setShowViewModal(false); setViewMaster(null); }} 
+                className="w-full px-4 py-3 text-sm font-bold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors shadow-sm"
+              >
+                Close View
+              </button>
             </div>
           </div>
         </div>

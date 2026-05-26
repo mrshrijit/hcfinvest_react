@@ -118,6 +118,8 @@ useEffect(() => {
       if (item.type !== 'news') return false;
       // Smarter currency filter: if All, show all. If USD, show items tagged USD OR items with NO tags (global news)
       const currencyMatch = currencyFilter === 'All' || 
+                           !item.relatedCurrency || 
+                           !Array.isArray(item.relatedCurrency) ||
                            item.relatedCurrency.length === 0 || 
                            item.relatedCurrency.includes(currencyFilter);
       const impactMatch = impactFilter === 'All' || item.impactLevel === impactFilter;
@@ -321,7 +323,7 @@ useEffect(() => {
                               {news.sentiment === 'positive' && <TrendingUp size={16} className="text-emerald-500" />}
                               {news.sentiment === 'negative' && <TrendingDown size={16} className="text-rose-500" />}
                               <div className="flex gap-1">
-                                {news.relatedCurrency.map(c => (
+                                {news.relatedCurrency?.map(c => (
                                   <span key={c} className="text-[9px] font-bold text-blue-500">{c}</span>
                                 ))}
                               </div>

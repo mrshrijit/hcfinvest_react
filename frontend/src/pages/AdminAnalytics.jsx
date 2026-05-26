@@ -84,7 +84,7 @@ const AdminAnalytics = () => {
       const typeMatch = activeTab === 'all' || item.type === activeTab;
       const currencyMatch = currencyFilter === 'All' || 
         (item.type === 'event' && item.currency === currencyFilter) ||
-        (item.type === 'news' && item.relatedCurrency.includes(currencyFilter));
+        (item.type === 'news' && item.relatedCurrency && Array.isArray(item.relatedCurrency) && item.relatedCurrency.includes(currencyFilter));
       
       return typeMatch && currencyMatch;
     });

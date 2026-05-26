@@ -101,14 +101,17 @@ const AdminHostGuard = ({ children }) => {
   return children;
 };
 
-// ðŸ•’ Monitor to automatically logout users after 4 hours (JWT expiration)
+// ⏰ Monitor to automatically logout users after 4 hours (JWT expiration)
 const SessionMonitor = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     const checkSession = () => {
-      const token = localStorage.getItem("token");
+      const currentPath = location.pathname;
+      const isAdminRoute = currentPath.startsWith('/admin');
+      const tokenKey = isAdminRoute ? 'adminToken' : 'token';
+      const token = localStorage.getItem(tokenKey);
       if (!token) return;
 
       try {
@@ -120,7 +123,7 @@ const SessionMonitor = () => {
 
         // If token is expired, clear session and redirect
         if (payload.exp && payload.exp < now) {
-          console.warn("[Security] Session expired (JWT limit reached). Logging out...");
+          console.warn(`[Security] ${isAdminRoute ? 'Admin' : 'User'} session expired (JWT limit reached). Logging out...`);
           logout();
         }
       } catch (e) {

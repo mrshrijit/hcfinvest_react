@@ -427,6 +427,55 @@ router.put('/users/:id/ban', async (req, res) => {
   }
 })
 
+// PUT /api/admin/users/:id/status - Update user status (Active, Blocked, Banned)
+router.put('/users/:id/status', async (req, res) => {
+  try {
+    const { id } = req.params
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid user ID' })
+    }
+    const { status } = req.body
+    
+    const user = await User.findById(id)
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' })
+    }
+    
+    if (status === 'Active') {
+      user.isBlocked = false
+      user.isBanned = false
+      user.blockReason = ''
+      user.banReason = ''
+    } else if (status === 'Blocked') {
+      user.isBlocked = true
+      user.isBanned = false
+      user.blockReason = 'Blocked by admin'
+      user.banReason = ''
+    } else if (status === 'Banned') {
+      user.isBanned = true
+      user.isBlocked = true
+      user.banReason = 'Banned by admin'
+    } else {
+      return res.status(400).json({ success: false, message: 'Invalid status value' })
+    }
+    
+    await user.save()
+    
+    res.json({
+      success: true,
+      message: `User status updated to ${status}`,
+      user: {
+        _id: user._id,
+        isBlocked: user.isBlocked,
+        isBanned: user.isBanned
+      }
+    })
+  } catch (error) {
+    console.error('Error updating user status:', error)
+    res.status(500).json({ success: false, message: 'Error updating user status', error: error.message })
+  }
+})
+
 // DELETE /api/admin/users/:id - Delete user
 router.delete('/users/:id', async (req, res) => {
   try {

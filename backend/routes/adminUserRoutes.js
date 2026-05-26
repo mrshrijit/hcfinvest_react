@@ -40,6 +40,7 @@ router.put("/users/:id", async (req, res) => {
   try {
     const {
       firstName,
+      lastName,
       email,
       phone,
       walletBalance,
@@ -63,6 +64,7 @@ router.put("/users/:id", async (req, res) => {
 
     // ✅ Update fields safely
     if (firstName !== undefined) user.firstName = firstName;
+    if (lastName !== undefined) user.lastName = lastName;
     if (email !== undefined) user.email = email;
     if (phone !== undefined) user.phone = phone;
 

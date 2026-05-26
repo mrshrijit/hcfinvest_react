@@ -81,6 +81,12 @@ const AdminUserManagement = () => {
     password: ''
   })
   const [addUserLoading, setAddUserLoading] = useState(false)
+  const [editUserForm, setEditUserForm] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: ''
+  })
   const [selectedRows, setSelectedRows] = useState(new Set())
   const [selectAll, setSelectAll] = useState(false)
 
@@ -223,6 +229,15 @@ const AdminUserManagement = () => {
     setUserAccounts([])
     setSelectedAccountId('')
     
+    if (type === 'edit') {
+      setEditUserForm({
+        firstName: user.firstName || '',
+        lastName: user.lastName || '',
+        email: user.email || '',
+        phone: user.phone || ''
+      })
+    }
+    
     // Fetch user's trading accounts and wallet for view
     if (type === 'credit' || type === 'view') {
       await fetchUserAccounts(user._id)
@@ -234,6 +249,12 @@ const AdminUserManagement = () => {
     setShowModal(false)
     setSelectedUser(null)
     setModalType(null)
+    setEditUserForm({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: ''
+    })
   }
 
   const handleChangePassword = async () => {
@@ -410,6 +431,36 @@ const AdminUserManagement = () => {
       }
     } catch (error) {
       setMessage({ type: 'error', text: 'Error deleting user' })
+    }
+    setActionLoading(false)
+  }
+
+  const handleEditUser = async () => {
+    if (!editUserForm.firstName || !editUserForm.email) {
+      setMessage({ type: 'error', text: 'First name and email are required' })
+      return
+    }
+
+    setActionLoading(true)
+    try {
+      const response = await fetch(`${API_URL}/admin-users-action/users/${selectedUser._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editUserForm)
+      })
+      
+      const data = await response.json()
+      if (response.ok && data.success) {
+        setMessage({ type: 'success', text: 'User updated successfully' })
+        setTimeout(() => {
+          closeModal()
+          fetchUsers()
+        }, 1500)
+      } else {
+        setMessage({ type: 'error', text: data.message || 'Failed to update user' })
+      }
+    } catch (error) {
+      setMessage({ type: 'error', text: 'Error updating user' })
     }
     setActionLoading(false)
   }
@@ -1336,6 +1387,73 @@ const AdminUserManagement = () => {
               </div>
             )}
 
+            {/* Edit User Details */}
+            {modalType === 'edit' && (
+              <div className="space-y-4 text-left">
+                <div className="flex items-center gap-2 text-blue-500 mb-2">
+                  <Edit size={20} />
+                  <h4 className="font-semibold text-slate-900">Edit User Details</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-slate-500 text-sm mb-1 block">First Name *</label>
+                    <input
+                      type="text"
+                      value={editUserForm.firstName}
+                      onChange={(e) => setEditUserForm({ ...editUserForm, firstName: e.target.value })}
+                      placeholder="First Name"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-slate-500 text-sm mb-1 block">Last Name</label>
+                    <input
+                      type="text"
+                      value={editUserForm.lastName}
+                      onChange={(e) => setEditUserForm({ ...editUserForm, lastName: e.target.value })}
+                      placeholder="Last Name"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-slate-500 text-sm mb-1 block">Email *</label>
+                  <input
+                    type="email"
+                    value={editUserForm.email}
+                    onChange={(e) => setEditUserForm({ ...editUserForm, email: e.target.value })}
+                    placeholder="john@example.com"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 text-sm mb-1 block">Phone</label>
+                  <input
+                    type="text"
+                    value={editUserForm.phone}
+                    onChange={(e) => setEditUserForm({ ...editUserForm, phone: e.target.value })}
+                    placeholder="+1234567890"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                  />
+                </div>
+                <div className="flex gap-2 pt-2">
+                  <button 
+                    onClick={closeModal}
+                    className="flex-1 py-3 bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200 transition-colors text-sm font-semibold"
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    onClick={handleEditUser}
+                    disabled={actionLoading}
+                    className="flex-1 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 text-sm font-semibold"
+                  >
+                    {actionLoading ? 'Updating...' : 'Update Details'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Add Fund to Wallet */}
             {modalType === 'addFundWallet' && (
               <div className="space-y-4">
@@ -1971,6 +2089,7 @@ const AdminUserManagement = () => {
                       <input
                         type="checkbox"
                         checked={selectedRows.has(user._id)}
+                        onClick={(e) => e.stopPropagation()}
                         onChange={(e) => {
                           e.stopPropagation()
                           handleSelectRow(user._id)
@@ -2016,6 +2135,7 @@ const AdminUserManagement = () => {
                     <td className="py-3 px-4">
                       <select
                         value={user.isBanned ? 'Banned' : user.isBlocked ? 'Blocked' : 'Active'}
+                        onClick={(e) => e.stopPropagation()}
                         onChange={(e) => {
                           e.stopPropagation()
                           handleStatusChange(user._id, e.target.value)
