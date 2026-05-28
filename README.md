@@ -80,15 +80,6 @@ npm install
 cp .env.example .env
 ```
 
-Configure `.env`:
-```env
-PORT=5002
-MONGODB_URI=mongodb://127.0.0.1:27017/hcfinvest
-JWT_SECRET=hcfinvest_jwt_secret_key_2025
-NODE_ENV=development
-ENABLE_LIVE_PERSIST=false
-ENABLE_PERIODIC_HISTORY_SYNC=false
-```
 
 ```bash
 # 4. Seed the database (recommended for local development)
