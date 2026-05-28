@@ -47,7 +47,7 @@ const AdminCompetitionDetails = () => {
 
   return (
     <AdminLayout title="Competition Details" subtitle="Competition Leaderboard">
-      <div style={{ padding: "30px" }}>
+      <div style={{ padding: "30px", fontFamily: "'Manrope', sans-serif" }}>
         {/* Competition Info */}
         <div style={competitionBox}>
           <h2 style={{ marginBottom: "20px" }}>
@@ -162,6 +162,7 @@ const competitionBox = {
   borderRadius: "10px",
   marginBottom: "25px",
   boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const infoGrid = {
@@ -177,18 +178,21 @@ const cardStyle = {
   display: "flex",
   flexDirection: "column",
   border: "1px solid #eee",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const labelStyle = {
   fontSize: "13px",
   color: "#888",
   marginBottom: "5px",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const valueStyle = {
   fontSize: "16px",
   fontWeight: "600",
   color: "#222",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const tableContainer = {
@@ -196,6 +200,7 @@ const tableContainer = {
   padding: "25px",
   borderRadius: "10px",
   boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const tableStyle = {
@@ -209,6 +214,7 @@ const thStyle = {
   fontSize: "13px",
   color: "#555",
   borderBottom: "1px solid #ddd",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const tdStyle = {
@@ -216,6 +222,7 @@ const tdStyle = {
   fontSize: "14px",
   color: "#333",
   borderBottom: "1px solid #eee",
+  fontFamily: "'Manrope', sans-serif",
 };
 
 const rowStyle = {
@@ -226,4 +233,5 @@ const emptyStyle = {
   padding: "20px",
   textAlign: "center",
   color: "#888",
+  fontFamily: "'Manrope', sans-serif",
 };

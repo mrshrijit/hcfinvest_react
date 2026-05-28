@@ -95,7 +95,10 @@ const PrivateAssignmentsPage = () => {
                                     <select 
                                         value={selectedDealId}
                                         onChange={(e) => setSelectedDealId(e.target.value)}
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-amber-50 outline-none"
+                                        className={
+                                          /* "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-amber-50 outline-none" */
+                                          "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-blue-50 outline-none"
+                                        }
                                         required
                                     >
                                         <option value="">Choose VIP Deal...</option>
@@ -124,12 +127,24 @@ const PrivateAssignmentsPage = () => {
                             </form>
                         </div>
 
-                        <div className="bg-amber-50 rounded-[2rem] border border-amber-100 p-8 space-y-4">
+                        <div className={
+                          /* "bg-amber-50 rounded-[2rem] border border-amber-100 p-8 space-y-4" */
+                          "bg-blue-50 rounded-[2rem] border border-blue-100 p-8 space-y-4"
+                        }>
                             <div className="flex items-center gap-3">
-                                <ShieldAlert className="text-amber-600" size={20} />
-                                <h3 className="font-bold text-amber-900 text-sm">Deployment Note</h3>
+                                <ShieldAlert className={
+                                  /* "text-amber-600" */
+                                  "text-blue-600"
+                                } size={20} />
+                                <h3 className={
+                                  /* "font-bold text-amber-900 text-sm" */
+                                  "font-bold text-blue-900 text-sm"
+                                }>Deployment Note</h3>
                             </div>
-                            <p className="text-amber-800/70 text-xs leading-relaxed font-medium">
+                            <p className={
+                              /* "text-amber-800/70 text-xs leading-relaxed font-medium" */
+                              "text-blue-800/70 text-xs leading-relaxed font-medium"
+                            }>
                                 Assigning a new deal to an IB who already has one will automatically deactivate the previous assignment. <strong>One active VIP deal per partner</strong> is enforced.
                             </p>
                         </div>
@@ -180,8 +195,14 @@ const PrivateAssignmentsPage = () => {
                                                     </td>
                                                     <td className="px-8 py-5">
                                                         <div className="flex items-center gap-2">
-                                                            <div className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
-                                                            <span className="text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-100">
+                                                            <div className={
+                                                              /* "w-2 h-2 bg-amber-500 rounded-full animate-pulse" */
+                                                              "w-2 h-2 bg-blue-500 rounded-full animate-pulse"
+                                                            } />
+                                                            <span className={
+                                                              /* "text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-100" */
+                                                              "text-sm font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg border border-blue-100"
+                                                            }>
                                                                 {a.dealId?.name}
                                                             </span>
                                                         </div>

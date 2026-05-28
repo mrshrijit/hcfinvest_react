@@ -465,11 +465,13 @@ router.get('/history', async (req, res) => {
   const cacheKey = `hist:${cleanSymbol}:${timeframe}:end:${effectiveEnd}:${requestLimit}:${cacheSuffix}:v6`;
   
   try {
-    const cached = await redisClient.get(cacheKey);
-    if (cached) {
-      const candles = JSON.parse(cached);
-      console.log(`[History] ⚡ Served ${candles.length} candles from Redis Cache`);
-      return res.json({ success: true, symbol, timeframe, candles, count: candles.length, provider: 'alltick (cached)' });
+    if (redisClient.status === 'ready') {
+      const cached = await redisClient.get(cacheKey);
+      if (cached) {
+        const candles = JSON.parse(cached);
+        console.log(`[History] ⚡ Served ${candles.length} candles from Redis Cache`);
+        return res.json({ success: true, symbol, timeframe, candles, count: candles.length, provider: 'alltick (cached)' });
+      }
     }
   } catch (e) {}
 
@@ -515,7 +517,7 @@ router.get('/history', async (req, res) => {
 
     // 🏆 STEP 3: Return & Cache
     // We cache for 5 minutes (standard for historical requests)
-    if (finalCandles.length > 0) {
+    if (finalCandles.length > 0 && redisClient.status === 'ready') {
       await redisClient.set(cacheKey, JSON.stringify(finalCandles), 'EX', 300);
     }
 
@@ -535,6 +537,108 @@ router.get('/history', async (req, res) => {
 });
 
 // GET /api/prices/:symbol - Get single symbol price
+const toEpochMs = (raw) => {
+  if (!raw) return 0
+  if (typeof raw === 'number') return raw > 100000000000 ? raw : raw * 1000
+  const parsed = Date.parse(raw)
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
+const getQuoteFreshness = (timeMs) => {
+  const ageMs = Date.now() - timeMs
+  if (!Number.isFinite(ageMs) || ageMs < 0) return 'UNKNOWN'
+  if (ageMs <= 30_000) return 'LIVE'
+  if (ageMs <= 6 * 60 * 60 * 1000) return 'STALE'
+  return 'OLD'
+}
+
+const getFallbackFromCachedHistory = async (symbol) => {
+  const clean = String(symbol || '').toUpperCase().replace(/\.I$/i, '')
+
+  if (redisClient.status !== 'ready') {
+    try {
+      const latestStored = await storageService.getLatestCloseQuote(clean, '1m')
+      if (latestStored && Number(latestStored.close) > 0) {
+        const close = Number(latestStored.close)
+        const timeMs = toEpochMs(latestStored.time)
+        return {
+          bid: close,
+          ask: close,
+          spread: 0,
+          time: timeMs ? new Date(timeMs).toISOString() : new Date().toISOString(),
+          marketState: 'CLOSED',
+          quoteFreshness: 'STALE',
+          source: latestStored.source || 'storage_latest_close'
+        }
+      }
+    } catch {}
+    return null
+  }
+
+  try {
+    const rolling = await storageService.getCandlesFromRedis(clean, '1m', null, null, 2)
+    const lastRolling = Array.isArray(rolling) && rolling.length > 0 ? rolling[rolling.length - 1] : null
+    if (lastRolling && Number(lastRolling.close) > 0) {
+      const close = Number(lastRolling.close)
+      const timeMs = toEpochMs(lastRolling.time)
+      return {
+        bid: close,
+        ask: close,
+        spread: 0,
+        time: timeMs ? new Date(timeMs).toISOString() : new Date().toISOString(),
+        marketState: 'CLOSED',
+        quoteFreshness: 'STALE',
+        source: 'redis_rolling_1m_close'
+      }
+    }
+  } catch {}
+
+  const histKeys = [
+    `hist:${clean}:1m:end:latest:1000:live`,
+    `hist:${clean}:1m:end:latest:1000:std`
+  ]
+
+  for (const key of histKeys) {
+    try {
+      const payload = await redisClient.get(key)
+      if (!payload) continue
+      const candles = JSON.parse(payload)
+      const last = Array.isArray(candles) && candles.length > 0 ? candles[candles.length - 1] : null
+      if (!last || Number(last.close) <= 0) continue
+      const close = Number(last.close)
+      const timeMs = toEpochMs(last.time)
+      return {
+        bid: close,
+        ask: close,
+        spread: 0,
+        time: timeMs ? new Date(timeMs).toISOString() : new Date().toISOString(),
+        marketState: 'CLOSED',
+        quoteFreshness: 'STALE',
+        source: `redis_history:${key}`
+      }
+    } catch {}
+  }
+
+  try {
+    const latestStored = await storageService.getLatestCloseQuote(clean, '1m')
+    if (latestStored && Number(latestStored.close) > 0) {
+      const close = Number(latestStored.close)
+      const timeMs = toEpochMs(latestStored.time)
+      return {
+        bid: close,
+        ask: close,
+        spread: 0,
+        time: timeMs ? new Date(timeMs).toISOString() : new Date().toISOString(),
+        marketState: 'CLOSED',
+        quoteFreshness: 'STALE',
+        source: latestStored.source || 'storage_latest_close'
+      }
+    }
+  } catch {}
+
+  return null
+}
+
 router.get('/:symbol', async (req, res) => {
   try {
     const { symbol } = req.params
@@ -551,6 +655,7 @@ router.get('/:symbol', async (req, res) => {
     const price = alltickApiService.getPrice(symbol)
     const symbolInfo = alltickApiService.getSymbolInfo(symbol)
     
+    /* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
     if (price && price.bid) {
       res.json({ 
         success: true, 
@@ -569,6 +674,42 @@ router.get('/:symbol', async (req, res) => {
         message: 'Price not available yet. Market data is streaming.' 
       })
     }
+    */
+
+    if (price && price.bid) {
+      res.json({ 
+        success: true, 
+        price: {
+          bid: price.bid,
+          ask: price.ask,
+          spread: price.spread,
+          time: price.time,
+          ...symbolInfo
+        },
+        provider: 'alltick'
+      })
+    } else {
+      // Graceful fallback to cached database history
+      const fallback = await getFallbackFromCachedHistory(symbol)
+      if (fallback) {
+        res.json({
+          success: true,
+          price: {
+            bid: fallback.bid,
+            ask: fallback.ask,
+            spread: fallback.spread,
+            time: fallback.time,
+            ...symbolInfo
+          },
+          provider: fallback.source || 'db_fallback'
+        })
+      } else {
+        res.status(404).json({ 
+          success: false, 
+          message: 'Price not available yet. Market data is streaming.' 
+        })
+      }
+    }
   } catch (error) {
     console.error('Error fetching price:', error)
     res.status(500).json({ success: false, message: error.message })
@@ -583,6 +724,7 @@ router.post('/batch', async (req, res) => {
       return res.status(400).json({ success: false, message: 'symbols array required' })
     }
     
+    /* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
     const toEpochMs = (raw) => {
       if (!raw) return 0
       if (typeof raw === 'number') return raw > 100000000000 ? raw : raw * 1000
@@ -664,6 +806,7 @@ router.post('/batch', async (req, res) => {
 
       return null
     }
+    */
 
     const prices = {}
     

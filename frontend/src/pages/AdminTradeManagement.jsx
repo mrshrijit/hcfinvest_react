@@ -31,6 +31,7 @@ const AdminTradeManagement = () => {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [showEditModal, setShowEditModal] = useState(false)
   const [showCloseModal, setShowCloseModal] = useState(false)
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(null)
   const [selectedTrade, setSelectedTrade] = useState(null)
   const [users, setUsers] = useState([])
   const [tradingAccounts, setTradingAccounts] = useState([])
@@ -376,9 +377,11 @@ const AdminTradeManagement = () => {
 
   // Delete trade completely
   const handleDeleteTrade = async (trade) => {
+    /* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
     if (!confirm(`Are you sure you want to DELETE trade ${trade.tradeId}? This action cannot be undone!`)) {
       return
     }
+    */
     try {
       const adminId = localStorage.getItem('adminId')
       const res = await fetch(`${API_URL}/admin/trade/delete/${trade._id}?adminId=${adminId}`, {
@@ -387,6 +390,7 @@ const AdminTradeManagement = () => {
       const data = await res.json()
       if (data.success) {
         toast.success(`Trade ${data.deletedTrade.tradeId} deleted successfully ✅`)
+        setShowDeleteConfirm(null) // Reset confirmation state
         fetchTrades()
       } else {
         toast.error(data.message || 'Failed to delete trade ❌')
@@ -626,7 +630,8 @@ const AdminTradeManagement = () => {
                       </button>
                     )}
                     <button
-                      onClick={() => handleDeleteTrade(trade)}
+                      /* onClick={() => handleDeleteTrade(trade)} */
+                      onClick={() => setShowDeleteConfirm(trade)}
                       className="flex-1 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-sm font-medium flex items-center justify-center gap-1"
                     >
                       <Trash2 size={14} /> Delete
@@ -720,7 +725,8 @@ const AdminTradeManagement = () => {
                             </button>
                           )}
                           <button 
-                            onClick={() => handleDeleteTrade(trade)}
+                            /* onClick={() => handleDeleteTrade(trade)} */
+                            onClick={() => setShowDeleteConfirm(trade)}
                             className="p-2 hover:bg-red-50 rounded-lg transition-colors text-slate-400 hover:text-red-600" 
                             title="Delete Trade"
                           >
@@ -768,13 +774,14 @@ const AdminTradeManagement = () => {
        {/* Create Trade Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
+          <div /* className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200" */ className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div /* className="p-6 border-b border-slate-100 flex items-center justify-between bg-white" */ className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <h2 className="text-xl font-bold text-slate-900">Create Trade</h2>
               <button onClick={() => setShowCreateModal(false)} className="text-slate-400 hover:text-slate-600 p-1 hover:bg-slate-50 rounded-lg transition-colors">
                 <X size={24} />
               </button>
             </div>
+            {/* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-slate-700 font-semibold text-sm mb-1.5">User</label>
@@ -899,7 +906,6 @@ const AdminTradeManagement = () => {
                 </div>
               </div>
               
-              {/* Market Price Display */}
               {loadingPrices ? (
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-center">
                   <RefreshCw size={16} className="animate-spin text-slate-400 mr-2" />
@@ -974,6 +980,224 @@ const AdminTradeManagement = () => {
                 <button
                   onClick={handleCreateTrade}
                   className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-blue-200"
+                >
+                  Create Trade
+                </button>
+              </div>
+            </div>
+            */
+            }
+
+            <div className="p-5 space-y-3">
+              {/* Row 1: User & Trading Account */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">User</label>
+                  <select
+                    value={createForm.userId}
+                    onChange={(e) => {
+                      setCreateForm({ ...createForm, userId: e.target.value, tradingAccountId: '' })
+                      if (e.target.value) fetchTradingAccounts(e.target.value)
+                    }}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  >
+                    <option value="">Select User</option>
+                    {users.map(u => (
+                      <option key={u._id} value={u._id}>{u.firstName} {u.lastName} - {u.email}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Trading Account</label>
+                  <select
+                    value={createForm.tradingAccountId}
+                    onChange={(e) => setCreateForm({ ...createForm, tradingAccountId: e.target.value })}
+                    onClick={() => {
+                      if (createForm.userId && tradingAccounts.length === 0) {
+                        fetchTradingAccounts(createForm.userId);
+                      }
+                    }}
+                    disabled={!createForm.userId}
+                    className={`w-full px-3 py-2 rounded-xl border text-slate-900 text-sm focus:outline-none transition-all font-medium ${
+                      !createForm.userId 
+                        ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed' 
+                        : 'bg-slate-50 border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500'
+                    }`}
+                  >
+                    {!createForm.userId ? (
+                      <option value="">Please select user</option>
+                    ) : tradingAccounts.length === 0 ? (
+                      <option value="">No accounts found</option>
+                    ) : (
+                      <>
+                        <option value="">Select Account</option>
+                        {tradingAccounts.map(a => (
+                          <option key={a._id} value={a._id}>
+                            {a.accountId} - ${a.balance?.toFixed(2)} ({a.isDemo ? 'Demo' : 'Live'})
+                          </option>
+                        ))}
+                      </>
+                    )}
+                  </select>
+                </div>
+              </div>
+
+              {/* Row 2: Symbol & Order Type */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Symbol</label>
+                  <select
+                    value={createForm.symbol}
+                    onChange={(e) => {
+                      const symbol = e.target.value
+                      setCreateForm({ ...createForm, symbol })
+                      fetchMarketPrice(symbol)
+                    }}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  >
+                    <option value="XAUUSD">XAUUSD</option>
+                    <option value="EURUSD">EURUSD</option>
+                    <option value="GBPUSD">GBPUSD</option>
+                    <option value="BTCUSD">BTCUSD</option>
+                    <option value="ETHUSD">ETHUSD</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Order Type</label>
+                  <select
+                    value={createForm.orderType}
+                    onChange={(e) => {
+                      const orderType = e.target.value
+                      setCreateForm({ ...createForm, orderType })
+                      if (orderType === 'MARKET') {
+                        fetchMarketPrice(createForm.symbol)
+                      }
+                    }}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  >
+                    <option value="MARKET">Market Order</option>
+                    <option value="LIMIT">Limit Order</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Row 3: Side & Quantity */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Side</label>
+                  <select
+                    value={createForm.side}
+                    onChange={(e) => {
+                      const side = e.target.value
+                      setCreateForm({ ...createForm, side })
+                      if (createForm.orderType === 'MARKET') {
+                        const price = marketPrices[createForm.symbol]
+                        if (price) {
+                          setCreateForm(prev => ({ 
+                            ...prev, 
+                            side,
+                            openPrice: side === 'BUY' ? price.ask : price.bid 
+                          }))
+                        }
+                      }
+                    }}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  >
+                    <option value="BUY">BUY</option>
+                    <option value="SELL">SELL</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Quantity (Lots)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={createForm.quantity}
+                    onChange={(e) => setCreateForm({ ...createForm, quantity: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  />
+                </div>
+              </div>
+              
+              {/* Row 4: Live Market Price Display & Execution Price */}
+              <div className="grid grid-cols-2 gap-3 items-end">
+                {/* Market Price Display */}
+                {loadingPrices ? (
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-2 h-[68px] flex items-center justify-center">
+                    <RefreshCw size={14} className="animate-spin text-slate-400 mr-2" />
+                    <span className="text-slate-500 text-xs font-medium">Fetching live...</span>
+                  </div>
+                ) : marketPrices[createForm.symbol] ? (
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-2.5 h-[68px] flex justify-between items-center shadow-inner">
+                    <div>
+                      <p className="text-slate-400 text-[8px] font-bold uppercase tracking-wider mb-0.5">Live Price</p>
+                      <p className="text-slate-900 font-semibold text-xs">{createForm.symbol}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-red-600 font-semibold text-[11px] leading-tight">Bid: {marketPrices[createForm.symbol].bid?.toFixed(4)}</p>
+                      <p className="text-green-600 font-semibold text-[11px] leading-tight">Ask: {marketPrices[createForm.symbol].ask?.toFixed(4)}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-2 h-[68px] flex items-center justify-center">
+                    <p className="text-yellow-700 text-[10px] font-semibold text-center leading-tight">⚠️ Click symbol to fetch live</p>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">
+                    {createForm.orderType === 'MARKET' ? 'Execution Price (auto)' : 'Limit Price'}
+                  </label>
+                  <input
+                    type="number"
+                    step="0.00001"
+                    value={createForm.openPrice}
+                    onChange={(e) => setCreateForm({ ...createForm, openPrice: e.target.value })}
+                    disabled={createForm.orderType === 'MARKET'}
+                    className={`w-full px-3 py-2 border rounded-xl text-slate-900 text-sm transition-all font-medium ${
+                      createForm.orderType === 'MARKET' 
+                        ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed' 
+                        : 'bg-slate-50 border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500'
+                    }`}
+                  />
+                </div>
+              </div>
+
+              {/* Row 5: Stop Loss & Take Profit */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Stop Loss (optional)</label>
+                  <input
+                    type="number"
+                    step="0.00001"
+                    value={createForm.stopLoss}
+                    onChange={(e) => setCreateForm({ ...createForm, stopLoss: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-600 font-semibold text-xs mb-1">Take Profit (optional)</label>
+                  <input
+                    type="number"
+                    step="0.00001"
+                    value={createForm.takeProfit}
+                    onChange={(e) => setCreateForm({ ...createForm, takeProfit: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                  />
+                </div>
+              </div>
+
+              {/* Row 6: Action Buttons */}
+              <div className="flex gap-3 pt-2">
+                <button
+                  onClick={() => setShowCreateModal(false)}
+                  className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleCreateTrade}
+                  className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm transition-all shadow-md shadow-blue-200"
                 >
                   Create Trade
                 </button>
@@ -1169,7 +1393,10 @@ const AdminTradeManagement = () => {
                       : (selectedTrade.openPrice - closeFormPrice) * selectedTrade.quantity * contractSize
                     const finalPnl = rawPnl - (selectedTrade.commission || 0) - (selectedTrade.swap || 0)
                     return (
-                      <p className={`text-lg font-extrabold ${finalPnl >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                      <p className={
+                        /* `text-lg font-extrabold ${finalPnl >= 0 ? 'text-green-600' : 'text-red-600'}` */
+                        `text-lg font-semibold ${finalPnl >= 0 ? 'text-green-600' : 'text-red-600'}`
+                      }>
                         ${finalPnl.toFixed(2)}
                       </p>
                     )
@@ -1193,6 +1420,45 @@ const AdminTradeManagement = () => {
                   Close Trade
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Delete Confirmation Modal */}
+      {showDeleteConfirm && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 p-6 space-y-4 text-slate-900">
+            <div className="flex items-center gap-3 text-red-600">
+              <div className="bg-red-50 p-2.5 rounded-xl">
+                <Trash2 size={24} />
+              </div>
+              <h3 className="text-lg font-bold">Delete Trade</h3>
+            </div>
+            <div className="space-y-2">
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Are you sure you want to delete trade <span className="font-bold text-slate-900">{showDeleteConfirm.tradeId}</span> permanently? This action cannot be undone.
+              </p>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1 font-semibold text-slate-700">
+                <p>Symbol: {showDeleteConfirm.symbol}</p>
+                <p>Side: {showDeleteConfirm.side}</p>
+                <p>Lots: {showDeleteConfirm.quantity}</p>
+                <p>P&L: ${showDeleteConfirm.realizedPnl?.toFixed(2) || '0.00'}</p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowDeleteConfirm(null)}
+                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => handleDeleteTrade(showDeleteConfirm)}
+                className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-sm transition-all shadow-md shadow-red-200"
+              >
+                Delete Permanently
+              </button>
             </div>
           </div>
         </div>

@@ -240,6 +240,20 @@ The administrative registry and client experiences have been production-hardened
 
 ---
 
+### 9. 📢 Announcement Management — Session Expiry on Click Resolution
+**Problem:** Clicking on "Announcement Management" in the admin dashboard immediately expired the session, logging the administrator out and redirecting them to the login page.
+
+**Root Cause:** The announcement endpoints (`GET /announcement/get/announcements`, etc.) were requested using `axios` without any authorization headers. The global fetch response interceptor detected a `401 Unauthorized` or `403 Forbidden` response from the server and executed the global security `logout()`.
+
+**Fix:**
+- Updated `Admin_Announcement.jsx` to extract `adminToken` dynamically from `localStorage`.
+- Explicitly attached the `Authorization: Bearer ${adminToken}` header to all Axios calls (GET, POST, PUT, DELETE) on the page.
+- Retained the original unprotected requests as commented-out blocks inline for codebase preservation.
+
+**Files:** `frontend/src/pages/Admin_Announcement.jsx`
+
+---
+
 ## 🧪 Development Scripts
 
 ```bash

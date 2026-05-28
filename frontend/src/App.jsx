@@ -50,8 +50,13 @@ import BrandedSignup from "./pages/BrandedSignup";
 import AdminEmailManagement from "./pages/AdminEmailManagement";
 import AdminEmailLogs from "./pages/AdminEmailLogs";
 import AdminOxapay from "./pages/AdminOxapay";
+/*
 import AdminBannerManagement from "./pages/AdminBannerManagement";
 import AdminCarouselManagement from "./pages/AdminCarouselManagement";
+*/
+import AdminBannerManagement from "./pages/AdminBannerManagement";
+import AdminCarouselManagement from "./pages/AdminCarouselManagement";
+import AdminWebsiteManagement from "./pages/AdminWebsiteManagement";
 import Trial from "./pages/Trial";
 import AdminCompetition from "./pages/AdminCompitition.jsx";
 import AdminCreateCompitition from "./pages/AdminCreateCompitition.jsx";
@@ -532,6 +537,16 @@ function App() {
             <AdminHostGuard>
               <AdminProtectedRoute>
                 <AdminOxapay />
+              </AdminProtectedRoute>
+            </AdminHostGuard>
+          }
+        />
+        <Route
+          path="/admin/website-management"
+          element={
+            <AdminHostGuard>
+              <AdminProtectedRoute>
+                <AdminWebsiteManagement />
               </AdminProtectedRoute>
             </AdminHostGuard>
           }

@@ -13,10 +13,19 @@ export default function Admin_Announcement() {
   const [announcements, setAnnouncements] = useState([]);
   const [editId, setEditId] = useState(null);
   const [priority, setPriority] = useState("low");
+
+  const rawToken = localStorage.getItem('adminToken');
+  const adminToken = (rawToken === 'undefined' || rawToken === 'null') ? null : rawToken;
+
   // ✅ Fetch all
   const fetchAnnouncements = async () => {
     try {
-      const res = await axios.get(`${API_URL}/announcement/get/announcements`);
+      /* const res = await axios.get(`${API_URL}/announcement/get/announcements`); */
+      const res = await axios.get(`${API_URL}/announcement/get/announcements`, {
+        headers: {
+          Authorization: `Bearer ${adminToken}`
+        }
+      });
       setAnnouncements(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error("Failed to fetch announcements:", err);
@@ -33,11 +42,18 @@ export default function Admin_Announcement() {
     try {
       if (editId) {
         // ✏️ UPDATE
+        /* await axios({
+          method: "PUT",
+          url: `${API_URL}/announcement/update/${editId}`,
+          data: { title, description, priority },
+        }); */
         await axios({
           method: "PUT",
           url: `${API_URL}/announcement/update/${editId}`,
-          /* data: { title, description }, */
           data: { title, description, priority },
+          headers: {
+            Authorization: `Bearer ${adminToken}`
+          }
         });
 
         toast.success("Updated successfully ✅");
@@ -45,14 +61,18 @@ export default function Admin_Announcement() {
       } else {
         // 🆕 CREATE (THIS WAS MISSING ❗)
         /* await axios.post(`${API_URL}/announcement/create`, {
-        title,
-        description,
-      }); */
-
+          title,
+          description,
+          priority,
+        }); */
         await axios.post(`${API_URL}/announcement/create`, {
           title,
           description,
           priority,
+        }, {
+          headers: {
+            Authorization: `Bearer ${adminToken}`
+          }
         });
 
         toast.success("Announcement sent successfully 📢");
@@ -71,9 +91,16 @@ export default function Admin_Announcement() {
     if (!window.confirm("Delete this announcement?")) return;
 
     try {
+      /* await axios({
+        method: "DELETE",
+        url: `${API_URL}/announcement/delete/${id}`,
+      }); */
       await axios({
         method: "DELETE",
         url: `${API_URL}/announcement/delete/${id}`,
+        headers: {
+          Authorization: `Bearer ${adminToken}`
+        }
       });
       fetchAnnouncements();
     } catch (err) {

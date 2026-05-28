@@ -71,15 +71,24 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-200">
                 {/* Header */}
-                <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-amber-50/30">
+                <div className={
+                  /* "p-6 border-b border-slate-100 flex items-center justify-between bg-amber-50/30" */
+                  "p-6 border-b border-slate-100 flex items-center justify-between bg-blue-50/30"
+                }>
                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-100">
+                        <div className={
+                          /* "w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-100" */
+                          "w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100"
+                        }>
                             <Star className="text-white" size={24} fill="currentColor" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
                                 <h2 className="text-xl font-bold text-slate-900">{deal ? 'Edit VIP Deal' : 'Create Private VIP Deal'}</h2>
-                                <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-black rounded-full uppercase">Priority 1</span>
+                                <span className={
+                                  /* "px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-black rounded-full uppercase" */
+                                  "px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded-full uppercase"
+                                }>Priority 1</span>
                             </div>
                             <p className="text-sm text-slate-500">Bespoke commission structures for premium IB partners</p>
                         </div>
@@ -99,7 +108,10 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="e.g. Master IB - Gold Deal"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-amber-50 focus:border-amber-500 transition-all outline-none"
+                                className={
+                                  /* "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-amber-50 focus:border-amber-500 transition-all outline-none" */
+                                  "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-semibold focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none"
+                                }
                                 required
                             />
                         </div>
@@ -108,7 +120,10 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
                             <select 
                                 value={status}
                                 onChange={(e) => setStatus(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold focus:border-amber-500 outline-none cursor-pointer"
+                                className={
+                                  /* "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold focus:border-amber-500 outline-none cursor-pointer" */
+                                  "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold focus:border-blue-500 outline-none cursor-pointer"
+                                }
                             >
                                 <option value="ACTIVE">ACTIVE (Ready for Assignment)</option>
                                 <option value="INACTIVE">INACTIVE (Frozen)</option>
@@ -120,13 +135,19 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
                     <div className="space-y-4">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <Layers size={18} className="text-amber-600" />
+                                <Layers size={18} className={
+                                  /* "text-amber-600" */
+                                  "text-blue-600"
+                                } />
                                 <h3 className="font-bold text-slate-800">VIP Rule Configuration Matrix</h3>
                             </div>
                             <button 
                                 type="button"
                                 onClick={addRule}
-                                className="flex items-center gap-2 text-amber-600 text-xs font-bold hover:bg-amber-50 px-3 py-2 rounded-lg transition-all"
+                                className={
+                                  /* "flex items-center gap-2 text-amber-600 text-xs font-bold hover:bg-amber-50 px-3 py-2 rounded-lg transition-all" */
+                                  "flex items-center gap-2 text-blue-600 text-xs font-bold hover:bg-blue-50 px-3 py-2 rounded-lg transition-all"
+                                }
                             >
                                 <Plus size={14} /> Add VIP Pattern
                             </button>
@@ -134,7 +155,10 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
 
                         <div className="space-y-3">
                             {rules.map((rule, idx) => (
-                                <div key={idx} className="group relative grid grid-cols-12 gap-3 p-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-300 transition-all items-end">
+                                <div key={idx} className={
+                                  /* "group relative grid grid-cols-12 gap-3 p-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-300 transition-all items-end" */
+                                  "group relative grid grid-cols-12 gap-3 p-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-blue-300 transition-all items-end"
+                                }>
                                     <div className="col-span-12 md:col-span-3 space-y-1.5">
                                         <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Trading Group</label>
                                         <select 
@@ -190,7 +214,10 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
                                             type="number"
                                             value={rule.value}
                                             onChange={(e) => updateRule(idx, 'value', Number(e.target.value))}
-                                            className="w-full bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs font-bold outline-none text-amber-600 focus:ring-1 focus:ring-amber-500"
+                                            className={
+                                              /* "w-full bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs font-bold outline-none text-amber-600 focus:ring-1 focus:ring-amber-500" */
+                                              "w-full bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs font-bold outline-none text-blue-600 focus:ring-1 focus:ring-blue-500"
+                                            }
                                             step="0.01"
                                             min="0"
                                             required
@@ -224,7 +251,10 @@ const PrivateDealForm = ({ deal = null, onClose }) => {
                     <button 
                         onClick={handleSubmit}
                         disabled={createMutation.isPending || updateMutation.isPending}
-                        className="flex-1 py-3.5 bg-amber-500 text-white font-bold text-sm rounded-2xl hover:bg-amber-600 shadow-xl shadow-amber-100 transition-all flex items-center justify-center gap-2"
+                        className={
+                          /* "flex-1 py-3.5 bg-amber-500 text-white font-bold text-sm rounded-2xl hover:bg-amber-600 shadow-xl shadow-amber-100 transition-all flex items-center justify-center gap-2" */
+                          "flex-1 py-3.5 bg-blue-500 text-white font-bold text-sm rounded-2xl hover:bg-blue-600 shadow-xl shadow-blue-100 transition-all flex items-center justify-center gap-2"
+                        }
                     >
                         {(createMutation.isPending || updateMutation.isPending) ? (
                             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

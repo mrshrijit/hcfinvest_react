@@ -67,10 +67,24 @@ class StorageService extends EventEmitter {
       v: candle.volume
     });
 
+    /* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
     try {
       // Add to sorted set with timestamp as score (ZADD replaces if score/member matches)
       // Since we stringify with exact data, we first REMOVE any existing bar at this EXACT score 
       // to handle candle UPDATES (not just increments)
+      const multi = redisClient.multi();
+      multi.zremrangebyscore(key, score, score);
+      multi.zadd(key, score, value);
+      multi.zremrangebyrank(key, 0, -2001); // Capacity limit: 2000 bars
+      await multi.exec();
+    } catch (err) {
+      // log suppressed to avoid flooding
+    }
+    */
+
+    if (redisClient.status !== 'ready') return;
+
+    try {
       const multi = redisClient.multi();
       multi.zremrangebyscore(key, score, score);
       multi.zadd(key, score, value);
@@ -88,6 +102,27 @@ class StorageService extends EventEmitter {
     const key = `candles:${symbol}:${timeframe}`;
     const min = from ? parseInt(from) : '-inf';
     const max = to ? parseInt(to) : '+inf';
+
+    /* PRESERVED ORIGINAL LOGIC FOR PRESERVATION
+    try {
+      const rawBars = await redisClient.zrangebyscore(key, min, max, 'LIMIT', 0, limit || 2000);
+      return rawBars.map(b => {
+        const p = JSON.parse(b);
+        return {
+          time: new Date(p.t),
+          open: p.o,
+          high: p.h,
+          low: p.l,
+          close: p.c,
+          volume: p.v
+        };
+      });
+    } catch (err) {
+      return [];
+    }
+    */
+
+    if (redisClient.status !== 'ready') return [];
 
     try {
       const rawBars = await redisClient.zrangebyscore(key, min, max, 'LIMIT', 0, limit || 2000);

@@ -373,7 +373,8 @@ const AdminEmailManagement = () => {
                 {templates.map(template => (
                   <div key={template._id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white transition-colors group">
                     <div className="flex-1 min-w-0">
-                      <p style={{ color: modeColors.text }} className="font-bold text-base sm:text-lg group-hover:text-orange-500 transition-colors">{template.name}</p>
+                      {/* <p style={{ color: modeColors.text }} className="font-bold text-base sm:text-lg group-hover:text-orange-500 transition-colors">{template.name}</p> */}
+                      <p style={{ color: modeColors.text }} className="font-bold text-base sm:text-lg group-hover:text-blue-500 transition-colors">{template.name}</p>
                       <p style={{ color: modeColors.textSecondary }} className="text-sm flex items-center gap-2">
                         <span className="font-mono">{template.slug}</span>
                         <span className="w-1 h-1 bg-gray-300 rounded-full" />
@@ -459,7 +460,8 @@ const AdminEmailManagement = () => {
                       {emailLogs.map(log => (
                         <tr key={log._id} className="hover:bg-slate-50 transition-colors group">
                           <td className="px-6 py-5">
-                            <p style={{ color: modeColors.text }} className="text-sm font-bold group-hover:text-orange-500 transition-colors">{log.recipient?.email}</p>
+                            {/* <p style={{ color: modeColors.text }} className="text-sm font-bold group-hover:text-orange-500 transition-colors">{log.recipient?.email}</p> */}
+                            <p style={{ color: modeColors.text }} className="text-sm font-bold group-hover:text-blue-500 transition-colors">{log.recipient?.email}</p>
                           </td>
                           <td className="px-6 py-5">
                             <p style={{ color: modeColors.textSecondary }} className="text-sm font-medium truncate max-w-[300px]">{log.subject}</p>
@@ -494,8 +496,13 @@ const AdminEmailManagement = () => {
             <div style={{ backgroundColor: modeColors.card, borderColor: modeColors.border }} className="rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden border shadow-2xl flex flex-col">
               <div style={{ borderBottomColor: modeColors.border }} className="p-6 border-b flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
+                  {/*
                   <div className="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center">
                     <Eye size={20} className="text-orange-500" />
+                  </div>
+                  */}
+                  <div className="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center">
+                    <Eye size={20} className="text-blue-500" />
                   </div>
                   <h3 style={{ color: modeColors.text }} className="font-bold text-lg">E-mail Content Preview</h3>
                 </div>
@@ -515,9 +522,17 @@ const AdminEmailManagement = () => {
                 />
               </div>
               <div style={{ borderTopColor: modeColors.border }} className="p-4 border-t flex justify-end">
+                {/*
                 <button
                   onClick={() => setShowPreview(false)}
                   className="px-6 py-2 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 transition-all shadow-md active:scale-95"
+                >
+                  Close Preview
+                </button>
+                */}
+                <button
+                  onClick={() => setShowPreview(false)}
+                  className="px-6 py-2 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-600 transition-all shadow-md active:scale-95"
                 >
                   Close Preview
                 </button>

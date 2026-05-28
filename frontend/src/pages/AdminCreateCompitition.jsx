@@ -15,6 +15,7 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
     borderRadius: "6px",
     fontSize: "14px",
     backgroundColor: "#fff",
+    fontFamily: "'Manrope', sans-serif",
   };
 
   const [formData, setFormData] = useState({
@@ -182,7 +183,8 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
         <div
           style={{
             padding: "20px",
-            fontFamily: "Arial",
+            /* fontFamily: "Arial", */
+            fontFamily: "'Manrope', sans-serif",
             backgroundColor: "#f5f5f5",
           }}
         >
@@ -212,6 +214,8 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
                     padding: "10px 20px",
                     marginRight: "10px",
                     borderRadius: "6px",
+                    fontFamily: "'Manrope', sans-serif",
+                    fontWeight: "600",
                   }}
                 >
                   Cancel
@@ -225,6 +229,8 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
                     border: "none",
                     padding: "10px 20px",
                     borderRadius: "6px",
+                    fontFamily: "'Manrope', sans-serif",
+                    fontWeight: "600",
                   }}
                 >
                   {editData ? "Update Competition" : "Create Competition"}
@@ -358,6 +364,8 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
                     padding: "8px 16px",
                     borderRadius: "6px",
                     cursor: "pointer",
+                    fontFamily: "'Manrope', sans-serif",
+                    fontWeight: "600",
                   }}
                 >
                   + Add Prize
@@ -399,7 +407,9 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
                         padding: "6px 10px",
                         borderRadius: "20px",
                         textAlign: "center",
-                        fontWeight: "bold",
+                        /* fontWeight: "bold", */
+                        fontWeight: "600",
+                        fontFamily: "'Manrope', sans-serif",
                       }}
                     >
                       Rank #{prize.rank}
@@ -423,6 +433,8 @@ const AdminCreateCompitition = ({ open, onClose, editData }) => {
                         padding: "8px 12px",
                         borderRadius: "6px",
                         cursor: "pointer",
+                        fontFamily: "'Manrope', sans-serif",
+                        fontWeight: "600",
                       }}
                     >
                       Remove

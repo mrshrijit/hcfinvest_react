@@ -480,7 +480,10 @@ const AdminCopyTrade = () => {
                   {viewMaster.displayName?.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-slate-900 text-lg">{viewMaster.displayName}</h4>
+                  <h4 className={
+                    /* "font-extrabold text-slate-900 text-lg" */
+                    "font-semibold text-slate-900 text-lg"
+                  }>{viewMaster.displayName}</h4>
                   <p className="text-xs text-slate-500 font-medium">{viewMaster.userId?.email}</p>
                   <p className="text-xs text-slate-500 font-medium mt-0.5">UID: {viewMaster.userId?._id || viewMaster._id}</p>
                 </div>
@@ -494,15 +497,24 @@ const AdminCopyTrade = () => {
                 </div>
                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Commission Share</span>
-                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.approvedCommissionPercentage || viewMaster.requestedCommissionPercentage || 0}%</span>
+                  <span className={
+                    /* "font-extrabold text-slate-900 text-lg" */
+                    "font-semibold text-slate-900 text-lg"
+                  }>{viewMaster.approvedCommissionPercentage || viewMaster.requestedCommissionPercentage || 0}%</span>
                 </div>
                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Platform Share</span>
-                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.adminSharePercentage || 0}%</span>
+                  <span className={
+                    /* "font-extrabold text-slate-900 text-lg" */
+                    "font-semibold text-slate-900 text-lg"
+                  }>{viewMaster.adminSharePercentage || 0}%</span>
                 </div>
                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Followers Connected</span>
-                  <span className="font-extrabold text-slate-900 text-lg">{viewMaster.stats?.activeFollowers || 0} active</span>
+                  <span className={
+                    /* "font-extrabold text-slate-900 text-lg" */
+                    "font-semibold text-slate-900 text-lg"
+                  }>{viewMaster.stats?.activeFollowers || 0} active</span>
                 </div>
               </div>
 

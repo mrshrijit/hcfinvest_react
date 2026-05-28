@@ -387,7 +387,10 @@ const AdminForexCharges = () => {
                       className={`w-2.5 h-2.5 rounded-full ${config.color.includes("emerald") ? "bg-emerald-500" : config.color.includes("purple") ? "bg-purple-500" : config.color.includes("blue") ? "bg-blue-500" : config.color.includes("orange") ? "bg-orange-500" : "bg-slate-400"}`}
                     ></div>
                     <span
-                      className={`text-sm font-extrabold ${isSelected ? "text-slate-900" : "text-slate-500"}`}
+                      className={
+                        /* `text-sm font-extrabold ${isSelected ? "text-slate-900" : "text-slate-500"}` */
+                        `text-sm font-semibold ${isSelected ? "text-slate-900" : "text-slate-500"}`
+                      }
                     >
                       {config.label}
                     </span>
@@ -418,7 +421,10 @@ const AdminForexCharges = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[11px] font-extrabold border-b border-slate-100">
+                  <tr className={
+                    /* "bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[11px] font-extrabold border-b border-slate-100" */
+                    "bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[11px] font-semibold border-b border-slate-100"
+                  }>
                     <th className="px-8 py-5">Setting Level</th>
                     <th className="px-8 py-5">Applied To</th>
                     <th className="px-8 py-5">Spread Margin</th>
@@ -466,7 +472,10 @@ const AdminForexCharges = () => {
                                 <span className="text-slate-900 font-bold text-base">
                                   {charge.spreadValue}
                                 </span>
-                                <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-tight">
+                                <span className={
+                                  /* "text-[10px] text-slate-400 font-extrabold uppercase tracking-tight" */
+                                  "text-[10px] text-slate-400 font-semibold uppercase tracking-tight"
+                                }>
                                   Fixed Offset
                                 </span>
                               </div>

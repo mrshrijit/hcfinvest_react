@@ -142,7 +142,8 @@ const AdminCompetition = () => {
       <div
         style={{
           padding: '20px',
-          fontFamily: 'Arial, sans-serif',
+          /* fontFamily: 'Arial, sans-serif', */
+          fontFamily: "'Manrope', sans-serif",
           backgroundColor: whiteTheme.bgPrimary,
           minHeight: '80vh'
         }}
@@ -172,7 +173,8 @@ const AdminCompetition = () => {
     margin: 0,
     color: whiteTheme.textPrimary,
     fontSize: '24px',
-    fontWeight: "600"   // semibold
+    fontWeight: "600",   // semibold
+    fontFamily: "'Manrope', sans-serif"
   }}
 >
   Trading Competitions
@@ -187,7 +189,9 @@ const AdminCompetition = () => {
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontSize: '14px',
-                fontWeight: 'bold'
+                /* fontWeight: 'bold' */
+                fontWeight: '600',
+                fontFamily: "'Manrope', sans-serif"
               }}
               onClick={() => setOpen(true)}
             >
@@ -228,7 +232,9 @@ const AdminCompetition = () => {
                   padding: '12px 24px',
                   cursor: 'pointer',
                   fontSize: '14px',
-                  fontWeight: activeTab === tab.id ? 'bold' : 'normal',
+                  /* fontWeight: activeTab === tab.id ? 'bold' : 'normal', */
+                  fontWeight: activeTab === tab.id ? '600' : 'normal',
+                  fontFamily: "'Manrope', sans-serif",
                   color: activeTab === tab.id
                     ? whiteTheme.adminSuccess
                     : whiteTheme.textSecondary,
@@ -292,7 +298,8 @@ const AdminCompetition = () => {
                     <td
                       style={{
                         ...tdStyle,
-                        fontWeight: "bold"
+                        /* fontWeight: "bold" */
+                        fontWeight: "600"
                       }}
                     >
                       {competition.prizePool}
@@ -357,12 +364,15 @@ const thStyle = {
   borderBottom: "2px solid #e5e7eb",
   color: "#6b7280",
   fontSize: "12px",
-  fontWeight: "bold"
+  /* fontWeight: "bold" */
+  fontWeight: "600",
+  fontFamily: "'Manrope', sans-serif"
 };
 
 const tdStyle = {
   padding: "12px",
-  color: "#111827"
+  color: "#111827",
+  fontFamily: "'Manrope', sans-serif"
 };
 
 const viewBtn = {

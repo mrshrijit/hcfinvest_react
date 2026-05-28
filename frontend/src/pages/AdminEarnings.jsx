@@ -101,11 +101,29 @@ const AdminEarnings = () => {
           <Icon size={24} className={`text-${color}-600`} />
         </div>
         <div style={{ backgroundColor: modeColors.bgSecondary }} className="px-2 py-1 rounded-lg">
-          <span style={{ color: modeColors.textSecondary }} className="text-[10px] font-black uppercase tracking-widest opacity-60">Live Metrics</span>
+          <span 
+            style={{ color: modeColors.textSecondary }} 
+            /* className="text-[10px] font-black uppercase tracking-widest opacity-60" */
+            className="text-[10px] font-semibold uppercase tracking-widest opacity-60"
+          >
+            Live Metrics
+          </span>
         </div>
       </div>
-      <p style={{ color: modeColors.textSecondary }} className="text-xs font-black uppercase tracking-widest italic opacity-70 mb-1">{title}</p>
-      <p style={{ color: modeColors.text }} className="text-3xl font-black tracking-tight">{formatCurrency(value)}</p>
+      <p 
+        style={{ color: modeColors.textSecondary }} 
+        /* className="text-xs font-black uppercase tracking-widest italic opacity-70 mb-1" */
+        className="text-xs font-medium uppercase tracking-widest italic opacity-70 mb-1"
+      >
+        {title}
+      </p>
+      <p 
+        style={{ color: modeColors.text }} 
+        /* className="text-3xl font-black tracking-tight" */
+        className="text-3xl font-semibold tracking-tight"
+      >
+        {formatCurrency(value)}
+      </p>
       {subtitle && (
         <p className={`text-[10px] font-bold mt-2 flex items-center gap-1 text-${color}-500`}>
           <TrendingUp size={10} /> {subtitle}
@@ -157,7 +175,13 @@ const AdminEarnings = () => {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-32 grayscale opacity-50">
           <RefreshCw size={48} className="animate-spin text-slate-300 mb-4" />
-          <p style={{ color: modeColors.textSecondary }} className="font-black text-[10px] uppercase tracking-widest">Querying Settlement Oracle...</p>
+          <p 
+            style={{ color: modeColors.textSecondary }} 
+            /* className="font-black text-[10px] uppercase tracking-widest" */
+            className="font-semibold text-[10px] uppercase tracking-widest"
+          >
+            Querying Settlement Oracle...
+          </p>
         </div>
       ) : (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -325,7 +349,10 @@ const AdminEarnings = () => {
                   color: activeTab === tab.id ? '#FFFFFF' : modeColors.text,
                   borderColor: activeTab === tab.id ? '#3B82F6' : modeColors.border,
                 }}
-                className={`px-6 py-4 rounded-2xl whitespace-nowrap flex items-center gap-3 border shadow-sm transition-all active:scale-[0.98] font-black text-[10px] uppercase tracking-widest ${
+                /* className={`px-6 py-4 rounded-2xl whitespace-nowrap flex items-center gap-3 border shadow-sm transition-all active:scale-[0.98] font-black text-[10px] uppercase tracking-widest ${
+                  activeTab === tab.id ? 'shadow-lg shadow-blue-500/20' : 'hover:border-blue-200'
+                }`} */
+                className={`px-6 py-4 rounded-2xl whitespace-nowrap flex items-center gap-3 border shadow-sm transition-all active:scale-[0.98] font-semibold text-[10px] uppercase tracking-widest ${
                   activeTab === tab.id ? 'shadow-lg shadow-blue-500/20' : 'hover:border-blue-200'
                 }`}
               >
@@ -342,12 +369,20 @@ const AdminEarnings = () => {
                 <table className="w-full">
                   <thead>
                     <tr style={{ backgroundColor: modeColors.bgSecondary }} className="border-b border-slate-100">
+                      {/* ORIGINAL HEADERS IN COMMENTS FOR HISTORICAL PRESERVATION
                       <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Settlement Date</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
+                      */}
+                      <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Settlement Date</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-50">
@@ -355,16 +390,34 @@ const AdminEarnings = () => {
                       <tr>
                         <td colSpan="6" className="text-center py-24 grayscale opacity-30">
                           <BarChart3 size={48} className="mx-auto mb-4" />
-                          <p className="font-black text-[10px] uppercase tracking-widest">No Temporal Data Found</p>
+                          <p 
+                            /* className="font-black text-[10px] uppercase tracking-widest" */
+                            className="font-semibold text-[10px] uppercase tracking-widest"
+                          >
+                            No Temporal Data Found
+                          </p>
                         </td>
                       </tr>
                     ) : (
                       dailyEarnings.map((day, idx) => (
                         <tr key={idx} className="group hover:bg-slate-50/50 transition-all">
-                          <td style={{ color: modeColors.text }} className="py-6 px-8 font-black text-sm">{day.date}</td>
+                          <td 
+                            style={{ color: modeColors.text }} 
+                            /* className="py-6 px-8 font-black text-sm" */
+                            className="py-6 px-8 font-semibold text-sm"
+                          >
+                            {day.date}
+                          </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(day.commission)}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(day.swap)}</td>
-                          <td className="py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight">{formatCurrency(day.total)}</td>
+                          <td 
+                            className={
+                              /* "py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight" */
+                              "py-6 px-8 text-right text-green-600 font-mono text-lg font-semibold tracking-tight"
+                            }
+                          >
+                            {formatCurrency(day.total)}
+                          </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-bold opacity-60">{day.trades}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-mono">{day.volume?.toFixed(2)}</td>
                         </tr>
@@ -380,12 +433,20 @@ const AdminEarnings = () => {
                 <table className="w-full">
                   <thead>
                     <tr style={{ backgroundColor: modeColors.bgSecondary }} className="border-b border-slate-100">
+                      {/* ORIGINAL HEADERS IN COMMENTS FOR HISTORICAL PRESERVATION
                       <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Agent Identity</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
+                      */}
+                      <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Agent Identity</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-50">
@@ -393,7 +454,12 @@ const AdminEarnings = () => {
                       <tr>
                         <td colSpan="6" className="text-center py-24 grayscale opacity-30">
                           <Users size={48} className="mx-auto mb-4" />
-                          <p className="font-black text-[10px] uppercase tracking-widest">No Agent Analytics Found</p>
+                          <p 
+                            /* className="font-black text-[10px] uppercase tracking-widest" */
+                            className="font-semibold text-[10px] uppercase tracking-widest"
+                          >
+                            No Agent Analytics Found
+                          </p>
                         </td>
                       </tr>
                     ) : (
@@ -402,17 +468,35 @@ const AdminEarnings = () => {
                           <td className="py-6 px-8">
                             <div className="flex items-center gap-4">
                               <div className="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center border border-blue-500/20">
-                                <span className="text-blue-600 font-black text-sm">{user.userName?.charAt(0) || '?'}</span>
+                                <span 
+                                  /* className="text-blue-600 font-black text-sm" */
+                                  className="text-blue-600 font-semibold text-sm"
+                                >
+                                  {user.userName?.charAt(0) || '?'}
+                                </span>
                               </div>
                               <div>
-                                <p style={{ color: modeColors.text }} className="font-black text-sm tracking-tight">{user.userName || 'Unknown'}</p>
+                                <p 
+                                  style={{ color: modeColors.text }} 
+                                  /* className="font-black text-sm tracking-tight" */
+                                  className="font-semibold text-sm tracking-tight"
+                                >
+                                  {user.userName || 'Unknown'}
+                                </p>
                                 <p style={{ color: modeColors.textSecondary }} className="text-[10px] font-bold opacity-60">{user.userEmail}</p>
                               </div>
                             </div>
                           </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(user.commission)}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(user.swap)}</td>
-                          <td className="py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight">{formatCurrency(user.total)}</td>
+                          <td 
+                            className={
+                              /* "py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight" */
+                              "py-6 px-8 text-right text-green-600 font-mono text-lg font-semibold tracking-tight"
+                            }
+                          >
+                            {formatCurrency(user.total)}
+                          </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-bold opacity-60">{user.trades}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-mono">{user.volume?.toFixed(2)}</td>
                         </tr>
@@ -428,12 +512,20 @@ const AdminEarnings = () => {
                 <table className="w-full">
                   <thead>
                     <tr style={{ backgroundColor: modeColors.bgSecondary }} className="border-b border-slate-100">
+                      {/* ORIGINAL HEADERS IN COMMENTS FOR HISTORICAL PRESERVATION
                       <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Asset Class</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
                       <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-black text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
+                      */}
+                      <th style={{ color: modeColors.textSecondary }} className="text-left py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Asset Class</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Commission</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Swap Yield</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">System Total</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Trades</th>
+                      <th style={{ color: modeColors.textSecondary }} className="text-right py-5 px-8 font-semibold text-[10px] uppercase tracking-[0.2em] opacity-60">Liquid Vol</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-50">
@@ -441,18 +533,36 @@ const AdminEarnings = () => {
                       <tr>
                         <td colSpan="6" className="text-center py-24 grayscale opacity-30">
                           <BarChart3 size={48} className="mx-auto mb-4" />
-                          <p className="font-black text-[10px] uppercase tracking-widest">No Asset Intelligence Found</p>
+                          <p 
+                            /* className="font-black text-[10px] uppercase tracking-widest" */
+                            className="font-semibold text-[10px] uppercase tracking-widest"
+                          >
+                            No Asset Intelligence Found
+                          </p>
                         </td>
                       </tr>
                     ) : (
                       symbolEarnings.map((sym, idx) => (
                         <tr key={idx} className="group hover:bg-slate-50/50 transition-all">
                           <td className="py-6 px-8">
-                            <span style={{ color: modeColors.text, backgroundColor: modeColors.bgSecondary }} className="px-3 py-1.5 rounded-xl font-black text-xs border border-slate-100 shadow-inner group-hover:bg-white transition-all">{sym.symbol}</span>
+                            <span 
+                              style={{ color: modeColors.text, backgroundColor: modeColors.bgSecondary }} 
+                              /* className="px-3 py-1.5 rounded-xl font-black text-xs border border-slate-100 shadow-inner group-hover:bg-white transition-all" */
+                              className="px-3 py-1.5 rounded-xl font-semibold text-xs border border-slate-100 shadow-inner group-hover:bg-white transition-all"
+                            >
+                              {sym.symbol}
+                            </span>
                           </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(sym.commission)}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right font-mono text-xs">{formatCurrency(sym.swap)}</td>
-                          <td className="py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight">{formatCurrency(sym.total)}</td>
+                          <td 
+                            className={
+                              /* "py-6 px-8 text-right text-green-600 font-mono text-lg font-black tracking-tight" */
+                              "py-6 px-8 text-right text-green-600 font-mono text-lg font-semibold tracking-tight"
+                            }
+                          >
+                            {formatCurrency(sym.total)}
+                          </td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-bold opacity-60">{sym.trades}</td>
                           <td style={{ color: modeColors.textSecondary }} className="py-6 px-8 text-right text-xs font-mono">{sym.volume?.toFixed(2)}</td>
                         </tr>

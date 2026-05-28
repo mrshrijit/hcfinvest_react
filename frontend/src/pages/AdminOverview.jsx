@@ -138,7 +138,10 @@ const AdminOverview = () => {
                   <Clock className="text-blue-600 w-5 h-5" />
                   Action Queue
                 </h2>
-                <span className="bg-blue-50 text-blue-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">Pending</span>
+                <span className={
+                  /* "bg-blue-50 text-blue-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase" */
+                  "bg-blue-50 text-blue-600 text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase"
+                }>Pending</span>
               </div>
               
               <div className="space-y-4">
@@ -222,7 +225,10 @@ const AdminOverview = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-400 text-[10px] uppercase font-extrabold tracking-widest border-b border-slate-100">
+                    <tr className={
+                      /* "bg-slate-50 text-slate-400 text-[10px] uppercase font-extrabold tracking-widest border-b border-slate-100" */
+                      "bg-slate-50 text-slate-400 text-[10px] uppercase font-semibold tracking-widest border-b border-slate-100"
+                    }>
                       <th className="px-8 py-4">Customer</th>
                       <th className="px-8 py-4">Status</th>
                       <th className="px-8 py-4">Joined Date</th>

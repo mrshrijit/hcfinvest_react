@@ -221,6 +221,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+/*
 import { 
   LayoutDashboard, 
   Users,
@@ -249,6 +250,36 @@ import {
   Images,
   BarChart
 } from 'lucide-react'
+*/
+import { 
+  LayoutDashboard, 
+  Users,
+  LogOut,
+  TrendingUp,
+  Wallet,
+  Building2,
+  UserCog,
+  DollarSign,
+  IndianRupee,
+  Copy,
+  Trophy,
+  CreditCard,
+  Shield,
+  FileCheck,
+  HeadphonesIcon,
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  Megaphone,
+  Palette,
+  Mail,
+  Bitcoin,
+  Image,
+  Images,
+  BarChart,
+  Globe
+} from 'lucide-react'
 
 import { MdLeaderboard, MdMoney } from "react-icons/md";
 
@@ -260,6 +291,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
   const [expandedSections, setExpandedSections] = useState({})
   const activeItemRef = useRef(null)
 
+  /*
   const menuItems = [
     { name: 'Overview Dashboard', icon: LayoutDashboard, path: '/admin/dashboard' },
     { name: 'Market Analytics', icon: BarChart, path: '/admin/analytics' },
@@ -284,6 +316,88 @@ const AdminLayout = ({ children, title, subtitle }) => {
     { name: 'Copy Trade Management', icon: Copy, path: '/admin/copy-trade' },
     { name: 'Prop Firm Challenges', icon: Trophy, path: '/admin/prop-firm' },
     { name: 'Account Types', icon: CreditCard, path: '/admin/account-types' },
+    { name: 'Banner Management', icon: Image, path: '/admin/banners' },
+    { name: 'Competitions', icon: MdLeaderboard, path: '/admin/competition' },
+    { name: 'Email Management', icon: Mail, path: '/admin/email' },
+    { name: 'Email Logs', icon: Mail, path: '/admin/email-logs' },
+    { name: 'Oxapay Gateway', icon: Bitcoin, path: '/admin/oxapay' },
+    { name: 'Admin Management', icon: Shield, path: '/admin/admin-management' },
+    { name: 'KYC Verification', icon: FileCheck, path: '/admin/kyc' },
+    { name: 'Support Tickets', icon: HeadphonesIcon, path: '/admin/support' },
+    { name: 'Announcement Managment', icon: Megaphone, path: '/admin/announcement' },
+    { name: 'Set Withdrawable Limit', icon: MdMoney, path: '/admin/set-withdrable-limit' },
+  ]
+  */
+  /*
+  const menuItems = [
+    { name: 'Overview Dashboard', icon: LayoutDashboard, path: '/admin/dashboard' },
+    { name: 'Market Analytics', icon: BarChart, path: '/admin/analytics' },
+    { name: 'User Management', icon: Users, path: '/admin/users' },
+    { 
+      name: 'IB Management', 
+      icon: UserCog, 
+      id: 'ib',
+      subItems: [
+        { name: 'Partner Network', path: '/admin/ib/clients' },
+        { name: 'Partner Requests', path: '/admin/ib/requests' },
+        { name: 'Commission Plans', path: '/admin/ib/plans' },
+        { name: 'Private Deals', path: '/admin/ib/private-deals' },
+        { name: 'Legacy Panel', path: '/admin/ib-management' },
+      ]
+    },
+    { name: 'Trade Management', icon: TrendingUp, path: '/admin/trades' },
+    { name: 'Fund Management', icon: Wallet, path: '/admin/funds' },
+    { name: 'Bank Settings', icon: Building2, path: '/admin/bank-settings' },
+    { name: 'Forex Charges', icon: DollarSign, path: '/admin/forex-charges' },
+    { name: 'Earnings Report', icon: TrendingUp, path: '/admin/earnings' },
+    { name: 'Copy Trade Management', icon: Copy, path: '/admin/copy-trade' },
+    { name: 'Prop Firm Challenges', icon: Trophy, path: '/admin/prop-firm' },
+    { name: 'Account Types', icon: CreditCard, path: '/admin/account-types' },
+    { 
+      name: 'Website Management', 
+      icon: Globe, 
+      id: 'website',
+      subItems: [
+        { name: 'Banner Management', path: '/admin/banners' },
+        { name: 'Carousel Management', path: '/admin/carousel' },
+      ]
+    },
+    { name: 'Competitions', icon: MdLeaderboard, path: '/admin/competition' },
+    { name: 'Email Management', icon: Mail, path: '/admin/email' },
+    { name: 'Email Logs', icon: Mail, path: '/admin/email-logs' },
+    { name: 'Oxapay Gateway', icon: Bitcoin, path: '/admin/oxapay' },
+    { name: 'Admin Management', icon: Shield, path: '/admin/admin-management' },
+    { name: 'KYC Verification', icon: FileCheck, path: '/admin/kyc' },
+    { name: 'Support Tickets', icon: HeadphonesIcon, path: '/admin/support' },
+    { name: 'Announcement Managment', icon: Megaphone, path: '/admin/announcement' },
+    { name: 'Set Withdrawable Limit', icon: MdMoney, path: '/admin/set-withdrable-limit' },
+  ]
+  */
+  const menuItems = [
+    { name: 'Overview Dashboard', icon: LayoutDashboard, path: '/admin/dashboard' },
+    { name: 'Market Analytics', icon: BarChart, path: '/admin/analytics' },
+    { name: 'User Management', icon: Users, path: '/admin/users' },
+    { 
+      name: 'IB Management', 
+      icon: UserCog, 
+      id: 'ib',
+      subItems: [
+        { name: 'Partner Network', path: '/admin/ib/clients' },
+        { name: 'Partner Requests', path: '/admin/ib/requests' },
+        { name: 'Commission Plans', path: '/admin/ib/plans' },
+        { name: 'Private Deals', path: '/admin/ib/private-deals' },
+        { name: 'Legacy Panel', path: '/admin/ib-management' },
+      ]
+    },
+    { name: 'Trade Management', icon: TrendingUp, path: '/admin/trades' },
+    { name: 'Fund Management', icon: Wallet, path: '/admin/funds' },
+    { name: 'Bank Settings', icon: Building2, path: '/admin/bank-settings' },
+    { name: 'Forex Charges', icon: DollarSign, path: '/admin/forex-charges' },
+    { name: 'Earnings Report', icon: TrendingUp, path: '/admin/earnings' },
+    { name: 'Copy Trade Management', icon: Copy, path: '/admin/copy-trade' },
+    { name: 'Prop Firm Challenges', icon: Trophy, path: '/admin/prop-firm' },
+    { name: 'Account Types', icon: CreditCard, path: '/admin/account-types' },
+    { name: 'Website Management', icon: Globe, path: '/admin/website-management' },
     { name: 'Banner Management', icon: Image, path: '/admin/banners' },
     { name: 'Competitions', icon: MdLeaderboard, path: '/admin/competition' },
     { name: 'Email Management', icon: Mail, path: '/admin/email' },
